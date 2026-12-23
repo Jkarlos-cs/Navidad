@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100">
+<defs><g id="luz"><path d="M0 -48L7 -9 30 -30 9 -7 48 0 9 7 30 30 7 9 0 48 -7 9 -30 30 -9 7 -48 0 -9 -7 -30 -30 -7 -9Z" fill="#c88b23"/><path d="M0 0V-48L7 -9ZM0 0H48L9 7ZM0 0V48L-7 9ZM0 0H-48L-9 -7Z" fill="#ffe496"/></g></defs>
+<use href="#luz" transform="translate(150 50)"/>
+<use href="#luz" transform="translate(72 45) scale(.24)"/>
+<use href="#luz" transform="translate(228 45) scale(.24)"/>
+<path stroke="#ba852c" d="M0 50H55M245 50H300"/>
+</svg>

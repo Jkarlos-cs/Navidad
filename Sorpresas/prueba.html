@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navidad maderista</title>
+<style>body{background:#e8f0e3;color:#563926;text-align:center;margin:16vh auto;font:17px Georgia}#arbol{max-width:450px;margin:auto;display:grid;gap:12px;padding:15px}button{font:18px Georgia;cursor:pointer}#arbol button{padding:18px;border-radius:15px;border:1px solid #b59c65;color:white;background:#20573d}#arbol button:nth-child(2){background:ivory;color:#703a20}#arbol button:nth-child(3){background:#99252b}#arbol button:last-child{background:#ffdc85;color:#67441b}</style>
+<h1>Navidad maderista</h1><p>Abre un regalo o toca la estrella.</p>
+<div id="arbol"></div>
+<dialog aria-labelledby="titulo"><button id="cerrar" aria-label="Cerrar">×</button><span aria-hidden="true">✧</span><h2 id="titulo"></h2><div id="mensaje"></div></dialog>
+<script src="sorpresas.js"></script>
+<script>
+const cuadro=document.querySelector('dialog');
+document.getElementById('cerrar').onclick=()=>cuadro.close();
+const opciones=[
+['Regalo verde','Una carta para la familia maderista','Querida familia maderista,\n\nEsta Navidad queremos agradecerles por cada reunión, por las risas y por las canciones que cantamos a todo pulmón.\n\nQue nunca nos falten motivos para reunirnos ni conciertos a los que asistir juntos.\n\nCon cariño,\nJosé Madero Fan Club Oficial – Cusco'],
+['Regalo blanco','Nuestros recuerdos','Algún día escucharemos esas canciones y recordaremos las reuniones, las fotografías y las risas.\n\nGracias por ser parte de esos momentos.'],
+['Regalo rojo','Un deseo para ustedes','Que el próximo año nos encuentre juntos, haciendo nuevas amistades y cantando en otro concierto de José Madero.'],
+['✦ Estrella','¡Feliz Navidad, familia maderista!','Quizás José Madero nunca llegue a saber cuántas amistades nacieron gracias a sus canciones.\n\nNosotros somos una pequeña parte de todas esas historias.\n\nQue nunca dejemos de coincidir.']
+];
+opciones.forEach(([nombre,titulo,texto],i)=>{
+  const boton=document.createElement('button');
+  boton.className='punto';boton.dataset.id=17+i;boton.textContent=nombre;
+  boton.onclick=()=>{
+    document.getElementById('titulo').textContent=titulo;
+    document.getElementById('mensaje').textContent=texto;
+    cuadro.showModal();cuadro.scrollTop=0;
+  };
+  document.getElementById('arbol').append(boton);
+});
+</script></html>

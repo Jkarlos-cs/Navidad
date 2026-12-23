@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 80">
+<defs>
+<g id="hoja">
+<path fill="#49653e" d="M0 0Q6 -13 22 -9Q14 1 0 0"/>
+<path stroke="#ad9b57" fill="none" d="M0 0L17 -8"/>
+</g>
+<g id="rama">
+<path d="M180 46Q113 57 34 18M86 39L64 52M118 46L99 22" stroke="#926925" stroke-width="2" fill="none"/>
+<use href="#hoja" transform="translate(40 21) rotate(-130)"/>
+<use href="#hoja" transform="translate(52 26) rotate(-87)"/>
+<use href="#hoja" transform="translate(70 33) rotate(-66)"/>
+<use href="#hoja" transform="translate(61 31) rotate(190)"/>
+<use href="#hoja" transform="translate(90 39) rotate(-80)"/>
+<use href="#hoja" transform="translate(68 50) rotate(176)"/>
+<use href="#hoja" transform="translate(83 42) rotate(140)"/>
+<use href="#hoja" transform="translate(103 24) rotate(-93)"/>
+<use href="#hoja" transform="translate(110 45) rotate(155)"/>
+<use href="#hoja" transform="translate(126 47) rotate(-68)"/>
+<use href="#hoja" transform="translate(142 48) rotate(158)"/>
+<use href="#hoja" transform="translate(155 48) rotate(-113)"/>
+<g fill="#a63225"><circle cx="83" cy="32" r="4"/><circle cx="77" cy="26" r="4"/><circle cx="118" cy="37" r="4"/><circle cx="126" cy="55" r="4"/></g>
+</g></defs>
+<use href="#rama"/><use href="#rama" transform="translate(400) scale(-1 1)"/>
+</svg>

@@ -1,0 +1,66 @@
+/* Las reglas se limitan al cuadro de los tres regalos y la estrella. */
+dialog[data-sorpresa] {
+  --sello:#20573d; --tinta:#244d38; --oro:#b9914e;
+  width:min(92vw,515px); box-sizing:border-box;
+  max-height:88vh; max-height:88dvh; overflow:auto;
+  padding:0 clamp(24px,7vw,44px) 24px;
+  border:1px solid #cca366; border-radius:17px;
+  outline:3px double var(--oro); outline-offset:-11px;
+  color:#44331f; text-align:center;
+  background:radial-gradient(ellipse at 50% 30%,#fffdf2,#fff3d9 70%,#f2d7a7);
+  box-shadow:0 24px 65px #28150855;
+}
+dialog[data-sorpresa="marfil"] {--sello:#f5e5bc;--tinta:#855520;--corazon:#885119}
+dialog[data-sorpresa="rojo"] {--sello:#9d2228;--tinta:#84202c}
+dialog[data-sorpresa]::backdrop{background:#231c1580;backdrop-filter:blur(6px)}
+dialog[data-sorpresa][open]{animation:abrirCarta .45s ease-out}
+dialog[data-sorpresa] #cerrar {
+  position:sticky;top:10px;display:block;margin:11px -12px 0 auto;
+  left:auto;right:auto;z-index:2;border:0;border-radius:50%;padding:0;
+  width:44px;height:44px;background:#fff9edee;color:var(--tinta);
+  font:26px/1 Georgia;cursor:pointer;
+}
+dialog[data-sorpresa] #cerrar:hover{background:#edd7aa}
+dialog[data-sorpresa] > span[aria-hidden]{display:none}
+dialog[data-sorpresa] #titulo{
+  margin:0 auto;color:var(--tinta);text-wrap:balance;
+  font:italic 500 clamp(29px,7vw,41px)/1.08 Georgia,serif;
+}
+dialog[data-sorpresa] #titulo::after{
+  content:'✧';display:block;color:#976623;font:24px/1 Georgia;
+  margin:15px auto;width:45%;
+  background:linear-gradient(var(--oro),var(--oro)) left center/38% 1px no-repeat,
+             linear-gradient(var(--oro),var(--oro)) right center/38% 1px no-repeat;
+}
+dialog[data-sorpresa] #mensaje{
+  margin:0 auto;text-align:center;text-wrap:pretty;white-space:pre-line;
+  font:clamp(16px,4.4vw,19px)/1.52 Georgia,serif;color:#47321f;
+}
+dialog[data-sorpresa="verde"] #mensaje{text-align:left}
+dialog[data-sorpresa] #mensaje::after{
+  content:'';display:block;height:68px;margin:18px auto 0;
+  background:url(ramas.svg) center/contain no-repeat;
+}
+dialog[data-sorpresa]::after{
+  content:'♥';display:grid;place-items:center;width:52px;height:52px;
+  margin:-60px auto 8px;position:relative;border-radius:49% 45% 52% 47%;
+  background:var(--sello);color:var(--corazon,#fbe0a2);font:23px Georgia;
+  box-shadow:inset 0 0 0 3px #370e062b,inset 0 0 0 5px #fff4bf61,0 3px 5px #4f27184a;
+}
+dialog[data-sorpresa="estrella"] {
+  background:radial-gradient(ellipse at top,#fffdf0ed,#fff6dfef 58%,#efe5cfea);
+  backdrop-filter:blur(12px);--tinta:#16412d;outline:1px solid #c2a66a;
+}
+dialog[data-sorpresa="estrella"] #titulo::before{
+  content:'';display:block;height:80px;margin:-22px auto 12px;
+  background:url(estrella.svg) center/contain no-repeat;
+  animation:luzDeNavidad 2.1s ease-in-out alternate infinite;
+}
+dialog[data-sorpresa="estrella"]::after{
+  content:'✦';background:transparent;color:#a87420;box-shadow:none;font-size:32px;
+}
+@keyframes abrirCarta{from{opacity:0;transform:translateY(18px) scale(.96)}}
+@keyframes luzDeNavidad{from{filter:drop-shadow(0 0 2px #ffcb51)}to{filter:drop-shadow(0 0 12px #ffc441)}}
+@media(prefers-reduced-motion:reduce){
+  dialog[data-sorpresa][open],dialog[data-sorpresa="estrella"] #titulo::before{animation:none}
+}

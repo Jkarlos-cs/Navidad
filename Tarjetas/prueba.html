@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjetas maderistas</title>
+<style>body{background:#e8f0e3;color:#513633;text-align:center;margin:18vh auto;font-family:Georgia}button{font:18px Georgia;border:0;cursor:pointer;border-radius:30px;padding:14px 24px;margin:6px;background:white;color:#43251e}#cerrar{margin:0}</style>
+<h1>Recuerdos maderistas</h1>
+<p>Elige un álbum para leer su dedicatoria.</p>
+<main></main>
+<dialog aria-labelledby="titulo"><button id="cerrar" aria-label="Cerrar">×</button><h2 id="titulo"></h2><div id="mensaje"></div></dialog>
+<script src="tarjetas.js"></script>
+<script>
+const panel=document.querySelector('dialog');
+document.getElementById('cerrar').onclick=()=>panel.close();
+for(const [nombre,frase] of Object.entries({
+  Querido:'Llegamos por la música y nos quedamos por las personas.',
+  Carmesí:'Entre tantas personas y tantas canciones, qué suerte haber coincidido.',
+  Alba:'Que cada amanecer nos encuentre con más sueños y buena música.',
+  Giallo:'Que el próximo concierto nos encuentre juntos, sin voz y con el corazón lleno.'
+})){
+  const b=document.createElement('button');
+  b.textContent=nombre;
+  b.onclick=()=>{
+    document.getElementById('titulo').textContent=nombre;
+    document.getElementById('mensaje').textContent=frase;
+    panel.showModal();
+  };
+  document.querySelector('main').append(b);
+}
+</script></html>

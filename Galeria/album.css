@@ -1,0 +1,178 @@
+#album-club{width:min(620px,94vw);max-width:96vw;max-height:92svh;padding:0;border:1px solid #c7aa72;border-radius:22px;background:#fff8ea;color:#52352b;text-align:center;font:16px/1.4 Georgia,serif;box-shadow:0 18px 70px #23140a55}
+#album-club::backdrop{background:#21171399;backdrop-filter:blur(5px)}
+#album-club[open]{animation:entrarAlbum .3s ease-out}
+@keyframes entrarAlbum{from{opacity:0;transform:translateY(12px)}}
+#album-club section{padding:30px clamp(15px,4vw,32px) 20px}
+#album-club small{font: bold 10px Arial;letter-spacing:2px;color:#875a27}
+#album-club h2{font:italic clamp(25px,5vw,34px) Georgia;color:#673829;margin:10px auto}
+#album-club p{color:#6e5240;margin:0 auto 18px;max-width:355px;text-wrap:balance}
+#album-club figure{margin:0;background:white;padding:9px;box-shadow:0 4px 15px #674c3224;touch-action:pan-y pinch-zoom}
+/* FOTOGRAFÍAS DE LA GALERÍA */
+#album-club img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 72svh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+#album-club [hidden]{display:none}
+#album-club figcaption{font-style:italic;padding:10px 0 4px}
+#album-club .controles{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:16px}
+#album-club button{background:transparent;border:1px solid #d9c4a6;border-radius:50%;color:#673829;width:44px;height:44px;cursor:pointer;font-size:22px;padding:0}
+#album-club .salir{position:absolute;top:5px;right:5px;border:none}
+#album-club button:hover{background:#f3e4c9}
+.floating-logo:focus-visible{outline:2px solid #82582d;border-radius:50%}
+@media(prefers-reduced-motion:reduce){#album-club[open]{animation:none}.floating-logo{opacity:1}}
+/* VIDEOS DE LA GALERÍA */
+
+#album-club video {
+    display: block;
+    width: 100%;
+    height: auto;
+   max-height: 72svh;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #000000;
+}
+
+#album-club video[hidden] {
+    display: none;
+}
+/* TAMAÑO DE LA GALERÍA */
+#album-club {
+    width: min(950px, 96vw);
+    max-width: 98vw;
+    max-height: 96svh;
+}
+
+/* Reducir espacios interiores */
+#album-club section {
+    padding: 20px 15px;
+}
+
+/* Reducir el marco blanco */
+#album-club figure {
+    margin: 0;
+    padding: 5px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    #album-club {
+        width: 98vw;
+        max-width: 98vw;
+        max-height: 97svh;
+    }
+
+    #album-club section {
+        padding: 18px 6px;
+    }
+
+    #album-club figure {
+        padding: 3px;
+    }
+
+    #album-club img {
+        width: 100%;
+        max-height: 72svh;
+    }
+
+    #album-club h2 {
+        font-size: 23px;
+    }
+
+    #album-club p {
+        font-size: 14px;
+    }
+}
+/* GALERÍA DE RECUERDOS SIMPLIFICADA */
+
+#album-club {
+    width: min(950px, 98vw);
+    max-width: 98vw;
+    max-height: 97dvh;
+    background: #FFF8EA;
+    padding: 0;
+}
+
+/* Espacios interiores */
+#album-club section {
+    padding: 14px 10px 10px;
+}
+
+/* Título principal */
+#album-club h2 {
+    font-size: 27px;
+    font-style: italic;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    margin: 3px 30px 5px;
+    color: #673829;
+}
+
+/* Descripción de la fotografía */
+#album-club figcaption {
+    font-size: 16px;
+    font-style: italic;
+    color: #734B46;
+    padding: 0;
+    margin: 3px 0 10px;
+    line-height: 1.2;
+}
+
+/* Eliminar marco blanco y sombra */
+#album-club figure {
+    background: transparent;
+    box-shadow: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Fotografías y videos */
+#album-club img,
+#album-club video {
+    width: 100%;
+    height: auto;
+    max-height: 75dvh;
+    object-fit: contain;
+    border-radius: 10px;
+    background: transparent;
+}
+
+/* Flechas de navegación */
+#album-club .controles {
+    margin-top: 8px;
+    gap: 20px;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+
+    #album-club section {
+        padding: 12px 5px 8px;
+    }
+
+    #album-club h2 {
+        font-size: 21px;
+        letter-spacing: -0.5px;
+        margin: 4px 38px;
+    }
+
+    #album-club figcaption {
+        font-size: 14px;
+        margin: 4px 0 8px;
+    }
+
+    #album-club img,
+    #album-club video {
+        max-height: 76dvh;
+        border-radius: 8px;
+    }
+
+    #album-club .controles {
+        margin-top: 6px;
+    }
+}

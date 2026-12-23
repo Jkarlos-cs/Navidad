@@ -1,0 +1,433 @@
+*{box-sizing:border-box}
+body{margin:0;color:#fff3d6;background:#001024; font:17px Georgia,serif;text-align:center}
+main{display:flex;min-height:100svh;flex-direction:column;justify-content:center;align-items:center;padding:16px 0}
+h1,h2,p{margin:0;font-weight:400}
+h1{font-size:clamp(38px,6svh,68px);font-style:italic;color:#ffdb8a}
+header p{margin:6px 0 10px}
+#escena{position:relative;width:min(100%,max(320px,calc(80svh - 165px)),760px)}
+button{font:inherit;cursor:pointer;color:inherit;background:transparent;border:0}
+footer p{font-size:16px;color:#ffe1a5}
+footer button{margin-inline:3px;font-size:15px;border:1px solid #cba76988;border-radius:24px;padding:9px 20px;margin-top:12px}
+footer button:hover{background:#ffd68014}
+#nieve{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#nieve i{position:absolute;top:-8px;background:white;border-radius:50%;animation:caer linear infinite}
+@keyframes caer{to{transform:translate(4vw,105vh)}}
+dialog{padding:35px 28px;border:1px solid #cba76999;border-radius:20px;color:#fff4df;background:#071c32;width:min(92%,440px);line-height:1.6;max-height:85svh}
+dialog::backdrop{background:#00091cc9;backdrop-filter:blur(5px)}
+#cerrar{position:absolute;top:4px;right:6px;font-size:27px;width:44px;height:44px}
+h2,dialog span{font-size:29px;color:#ffdb8a}
+#mensaje{white-space:pre-line;margin-top:14px}
+.carta{text-align:left}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#nieve{display:none}}
+body {
+    background: #E8F0E3;
+}
+#arbol{width:100%;display:block}
+.punto{cursor:pointer}
+
+/* Transición suave */
+.punto {
+    cursor: pointer;
+    transition: filter 0.35s ease;
+}
+
+/* QUERIDO */
+.punto[aria-label^="Querido"]:hover {
+    filter: drop-shadow(0 0 30px #026129)
+            drop-shadow(0 0 8px #AAB7C4);
+}
+
+/* CARMESÍ */
+.punto[aria-label^="Carmesí"]:hover {
+    filter: drop-shadow(0 0 30px #FF1744)
+            drop-shadow(0 0 8px #AAB7C4);
+}
+
+/* ALBA */
+.punto[aria-label^="Alba"]:hover {
+    filter: drop-shadow(0 0 15px #0c0c0c)
+            drop-shadow(0 0 8px #AAB7C4);
+}
+
+/* GIALLO */
+.punto[aria-label^="Giallo"]:hover {
+    filter: drop-shadow(0 0 30px #FFB300)
+            drop-shadow(0 0 8px #AAB7C4);
+}
+/* ESTRELLA DORADA */
+.punto[data-id="20"]:hover {
+    filter: drop-shadow(0 0 20px #FFD700)
+            drop-shadow(0 0 10px #FFF176);
+}
+
+/* REGALO VERDE */
+.punto[data-id="17"]:hover {
+    filter: drop-shadow(0 0 15px #00C853);
+}
+
+/* REGALO BLANCO */
+.punto[data-id="18"]:hover {
+    filter: drop-shadow(0 0 15px #FFFFFF)
+            drop-shadow(0 0 8px #AAB7C4);
+}
+
+/* REGALO ROJO */
+.punto[data-id="19"]:hover {
+    filter: drop-shadow(0 0 15px #FF1744);
+}
+.trazo{
+ stroke: #000000;
+ stroke-linejoin:round;
+ stroke-linecap:round;
+ stroke-width:4;
+ stroke-dasharray:1 1;
+ animation:dibujar var(--tiempo) ease-in-out var(--inicio) both,
+ pintar .55s ease-out calc(var(--inicio) + var(--tiempo) - .17s) both;
+}
+@keyframes dibujar{from{stroke-dashoffset:1;opacity:0}3%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+
+@keyframes pintar{from{fill-opacity:0;stroke-opacity:1}to{fill-opacity:1;stroke-opacity:1}}
+
+.detalle{animation:aparecer .65s ease-out var(--espera) both}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.estrella{animation:luz 2s ease-in-out 7s infinite alternate}
+@keyframes luz{from{filter:drop-shadow(0 0 4px #ffd173)}to{filter:drop-shadow(0 0 23px #ffc83b)}}
+.brillo{animation:titilar 3s ease-in-out infinite both}
+@keyframes titilar{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+@media(max-width:380px){footer button{padding:9px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.trazo{stroke:none}#repetir{display:none}}
+
+
+body {
+    color: #5B3836;
+}
+
+h1 {
+    color: #8B4513;
+}
+
+footer p {
+    color: #734B46;
+}
+
+footer button {
+    color: #5B3836;
+    border-color: #BFA27A;
+}
+/* Eliminar líneas al seleccionar los corazones */
+.punto,
+.punto:focus,
+.punto:active,
+.punto:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Resaltar únicamente la figura seleccionada con teclado */
+.punto:focus-visible .trazo {
+    filter: drop-shadow(0 0 8px #FFD700);
+}
+
+/* TÍTULO PRINCIPAL */
+header h1 {
+    font-family: 'Georgia', serif;
+    font-size: 55px;
+    font-weight: normal;
+    font-style: italic;
+    color: #734B46;
+    text-align: center;
+    margin: 0;
+}
+
+/* NOMBRE DEL FAN CLUB */
+.fan-club {
+    font-family: 'Georgia', serif;
+    font-size: 14px;
+    font-weight: normal;
+    color: #8B6B42;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 42px;
+    }
+
+    .fan-club {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin-top: 12px;
+    }
+}
+
+
+/* DEDICATORIA NAVIDEÑA */
+#dedicatoria {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    color: #5B3836;
+    text-align: center;
+    line-height: 1.7;
+    max-width: 550px;
+    min-height: 100px;
+    margin: 15px auto;
+    padding: 0 20px;
+}
+
+/* COLORES DE LOS ÁLBUMES */
+.alba {
+    color: #78838C;
+    font-weight: bold;
+}
+
+.giallo {
+    color: #D99400;
+    font-weight: bold;
+}
+
+.carmesi {
+    color: #C62828;
+    font-weight: bold;
+}
+
+.querido {
+    color: #146B45;
+    font-weight: bold;
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    #dedicatoria {
+        font-size: 16px;
+    }
+}
+/* LOGO FLOTANTE DEL FAN CLUB */
+
+#escena {
+    position: relative;
+}
+
+.floating-logo {
+    position: absolute;
+    left: 5%;
+    top: 62%;
+    width: 18%;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    animation: showLogo 1.2s ease 7.7s forwards;
+}
+
+.floating-logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.18));
+    animation: floatLogo 4s ease-in-out infinite;
+}
+
+/* Aparición progresiva */
+
+@keyframes showLogo {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Movimiento flotante */
+
+@keyframes floatLogo {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-logo {
+        opacity: 1;
+    }
+}
+
+/* REDES SOCIALES */
+
+.redes-sociales {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+}
+
+/* Diseño de los botones */
+
+.red {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+    border-radius: 25px;
+
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(115, 75, 70, 0.3);
+
+    color: #5B3836;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+/* Tamaño de los iconos */
+
+.red i {
+    font-size: 22px;
+}
+
+/* Colores de cada red social */
+
+.instagram i {
+    color: #E1306C;
+}
+
+.tiktok i {
+    color: #111111;
+}
+
+.facebook i {
+    color: #1877F2;
+}
+
+.youtube i {
+    color: #FF0000;
+}
+
+/* Animación al pasar el cursor */
+
+.red:hover {
+    transform: translateY(-3px);
+    background: #FFFFFF;
+}
+
+.instagram:hover {
+    box-shadow: 0 0 15px #E1306C66;
+}
+
+.tiktok:hover {
+    box-shadow: 0 0 15px #25F4EE99;
+}
+
+.facebook:hover {
+    box-shadow: 0 0 15px #1877F266;
+}
+
+.youtube:hover {
+    box-shadow: 0 0 15px #FF000066;
+}
+
+/* Efecto al presionar */
+
+.red:active {
+    transform: scale(0.95);
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .redes-sociales {
+        gap: 12px;
+        width: 100%;
+    }
+
+    .red {
+        width: 45px;
+        height: 45px;
+        padding: 0;
+        border-radius: 50%;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .red i {
+        font-size: 23px;
+    }
+}
+/* FIRMA DEL AUTOR */
+/* FIRMA DEL AUTOR */
+.firma-autor {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    letter-spacing: 2px;
+    color: #734B46;
+    opacity: 0.65;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}
+/* PRÓSPERO AÑO NUEVO */
+header .anio-nuevo {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: normal;
+    font-style: italic;
+    color: #734B46;
+    text-align: center;
+    margin-top: 2px;
+    margin-bottom: 0;
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    header .anio-nuevo {
+        font-size: 25px;
+    }
+}
+/* TÍTULO NAVIDEÑO */
+header h1,
+header .anio-nuevo {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: normal;
+    font-style: italic;
+    color: #734B46;
+    text-align: center;
+    line-height: 1.05;
+    letter-spacing: -0.5px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+@media (max-width: 600px) {
+
+    header h1,
+    header .anio-nuevo {
+        font-size: 28px;
+        line-height: 0.95;
+    }
+
+}

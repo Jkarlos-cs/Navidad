@@ -1,0 +1,28 @@
+.logos-club {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: clamp(4px, 2vw, 12px);
+margin: 5px auto;
+}
+.logos-club a {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  transition: transform .2s ease;
+}
+.logos-club img {
+  display: block;
+  width: 30px;
+  height: 30px;
+}
+.logos-club a:hover, .logos-club a:focus-visible {
+  transform: translateY(-3px) scale(1.1);
+}
+.logos-club a:active {transform: scale(.94)}
+@media (prefers-reduced-motion: reduce) {
+  .logos-club a {transition: none; transform: none}
+}

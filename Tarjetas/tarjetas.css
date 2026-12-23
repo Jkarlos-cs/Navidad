@@ -1,0 +1,73 @@
+/* Cada disco muestra su cuadrante de fondos.png. */
+dialog[data-disco="querido"] { --pos:0% 0%; --papel:#022c1c; --tinta:#fff6db; --linea:#edc471 }
+dialog[data-disco="carmesi"] { --pos:100% 0%; --papel:#78020e; --tinta:#fff5d7; --linea:#ffda83 }
+dialog[data-disco="alba"] { --pos:0% 100%; --papel:#fbf8f5; --tinta:#242122; --linea:#635850 }
+dialog[data-disco="giallo"] { --pos:100% 100%; --papel:#ffb608; --tinta:#341804; --linea:#623306 }
+
+dialog[data-disco] {
+  width:min(92vw,450px);
+  max-width:94vw;
+  max-height:90vh;
+  max-height:90dvh;
+  box-sizing:border-box;
+  padding:0;
+  border:0;
+  border-radius:24px;
+  color:var(--tinta);
+  background:var(--papel);
+  isolation:isolate;
+  overflow:auto;
+  text-align:center;
+  box-shadow:0 18px 50px #20100366, inset 0 0 0 1px var(--linea);
+}
+dialog[data-disco]::backdrop { background:#15190e85; backdrop-filter:blur(6px) }
+dialog[data-disco][open] { animation:entradaDisco .4s ease-out }
+dialog[data-disco]::before {
+  content:""; position:absolute; inset:0 0 auto; aspect-ratio:1; z-index:-2;
+  background:url("fondos.png") var(--pos) / 200% auto no-repeat;
+  mask-image:linear-gradient(black 78%,transparent);
+  pointer-events:none;
+}
+dialog[data-disco] > span[aria-hidden] {display:none}
+dialog[data-disco] #cerrar {
+  position:absolute; top:10px; right:10px; z-index:2;
+  width:44px; height:44px; padding:0; border-radius:50%;
+  background:#140d0b88; color:white; font:26px/1 Arial;
+  cursor:pointer; border:none;
+}
+dialog[data-disco] #cerrar:focus-visible {outline:2px solid currentColor}
+dialog[data-disco] #titulo {
+  padding:49% 6% 0; margin:0; font:italic 500 clamp(42px,12vw,64px)/1.05 Georgia,serif;
+  color:var(--tinta); letter-spacing:-.035em;
+}
+dialog[data-disco] #mensaje {
+  color:var(--tinta); margin:12px auto 0; padding:0 9%;
+  font:clamp(17px,4.5vw,21px)/1.38 Georgia,serif;
+  text-wrap:balance; text-align:center; overflow-wrap:anywhere;
+}
+dialog[data-disco]::after {
+  content:"♥"; display:block; width:44%; margin:16px auto 30px;
+  color:var(--linea); font:24px/1 Georgia;
+  background:linear-gradient(currentColor,currentColor) left center/35% 1px no-repeat,
+             linear-gradient(currentColor,currentColor) right center/35% 1px no-repeat;
+  animation:latidoDisco 2.4s ease-in-out infinite;
+}
+dialog[data-disco] #titulo::before {
+  content:""; position:absolute; inset:11px; border-radius:17px;
+  border:1px solid var(--linea); pointer-events:none; z-index:-1;
+}
+dialog[data-disco="querido"] #titulo::before {
+  box-shadow: inset 0 0 0 3px #ffeab222;
+  outline:3px dotted #fff0cdaa; outline-offset:-2px;
+}
+@keyframes entradaDisco { from {opacity:0; transform:translateY(14px) scale(.96)} }
+@keyframes latidoDisco {0%,40%,100%{transform:scale(1)} 15%,28%{transform:scale(1.1)}}
+@media(max-height:550px){
+  dialog[data-disco]{width:min(90vw,330px)}
+  dialog[data-disco] #titulo{font-size:40px}
+  dialog[data-disco] #mensaje{font-size:16px}
+  dialog[data-disco] #titulo::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  dialog[data-disco][open],dialog[data-disco]::after{animation:none}
+}
