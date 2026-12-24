@@ -198,6 +198,26 @@
   const [atras, adelante] = panel.querySelectorAll('.controles button');
   let indice = 0;
 
+  // Las fotos nuevas siguen funcionando con su ruta original.
+  const optimizadas = new Set(['foto1.jpeg', 'foto10.jpeg', 'foto11.jpeg', 'foto12.jpeg', 'foto13.1.jpeg', 'foto13.jpeg', 'foto14.jpeg', 'foto15.jpeg', 'foto16.jpeg', 'foto17.jpeg', 'foto18.jpeg', 'foto19.jpeg', 'foto2.1.jpeg', 'foto2.2.jpeg', 'foto2.3.jpeg', 'foto2.4.jpeg', 'foto2.jpeg', 'foto3.jpeg', 'foto4.1.jpeg', 'foto4.jpeg', 'foto5.jpeg', 'foto6.jpeg', 'foto7.jpeg', 'foto8.jpeg', 'foto9.jpeg']);
+  function rutaFoto(nombre) {
+    return optimizadas.has(nombre)
+      ? 'Galeria/Img/WebP/' + encodeURIComponent(nombre.replace(/\.jpeg$/i, '.webp'))
+      : 'Galeria/Img/Recuerdos/' + encodeURIComponent(nombre);
+  }
+  const anticipo = new Image();
+  anticipo.fetchPriority = 'low';
+  function anticipar(posicion) {
+    if (navigator.connection?.saveData) return;
+    const nombre = fotos[posicion % fotos.length].archivo;
+    if (optimizadas.has(nombre)) anticipo.src = rutaFoto(nombre);
+  }
+  function iniciarPrecarga() {
+    if (!panel.open && !foto.hasAttribute('src')) anticipar(0);
+  }
+  if (document.readyState === 'complete') iniciarPrecarga();
+  else window.addEventListener('load', iniciarPrecarga, {once:true});
+
   function mostrar(numero) {
 
     indice = (numero + fotos.length) % fotos.length;
@@ -231,7 +251,8 @@
         foto.hidden = false;
 
         foto.alt = item.texto || 'Reunión maderista';
-        foto.src = ruta;
+        foto.dataset.original = ruta;
+        foto.src = rutaFoto(item.archivo);
     }
 
     // Mostrar descripción y fecha
@@ -246,11 +267,18 @@
 }
 
   foto.onerror = () => {
+    if (!video.hidden) return;
+    if (foto.getAttribute('src') !== foto.dataset.original) {
+      foto.src = foto.dataset.original;
+      return;
+    }
     foto.hidden = true;
     aviso.textContent = 'No se pudo abrir ' + fotos[indice].archivo + '. Revisa el nombre y la extensión.';
     aviso.hidden = false;
   };
   foto.onload = () => {
+    if (!panel.open || !video.hidden) return;
+    anticipar(indice + 1);
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
       foto.animate([{opacity:.4},{opacity:1}],{duration:260});
   };
